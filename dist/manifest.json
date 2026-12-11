@@ -210,7 +210,7 @@
   "Name": "Volume Mixer for Discord",
   "Icon": "icons/app_large",
   "URL": "https://github.com/n3ckarmann/StreamDeck-VolumeMixerforDiscord",
-  "Version": "2.1.2.0",
+  "Version": "2.1.3.0",
   "Profiles": [
     {
       "Name": "Volume Mixer for Discord",
@@ -255,7 +255,7 @@
     },
     {
       "Platform": "mac",
-      "MinimumVersion": "12"
+      "MinimumVersion": "14.4"
     }
   ],
   "Software": {

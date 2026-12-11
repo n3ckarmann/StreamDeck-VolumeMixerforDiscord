@@ -17,9 +17,7 @@ void Action_Microphone::update() {
 }
 
 void Action_Microphone::onPressed() {
-	plugin()->isMicrophoneMuted ^= true;
-	plugin()->discord.sendCommand(+QDiscord::CommandType::setVoiceSettings, {{"mute", plugin()->isMicrophoneMuted}});
-	emit plugin()->buttonsUpdateRequested();
+	plugin()->setMicrophoneMuted(!plugin()->isMicrophoneMuted);
 }
 
 void Action_Microphone::onReleased() {

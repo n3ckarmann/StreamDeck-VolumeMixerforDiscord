@@ -17,10 +17,7 @@ void Action_Deafen::update() {
 }
 
 void Action_Deafen::onPressed() {
-	plugin()->isDeafened ^= true;
-	plugin()->isMicrophoneMuted |= plugin()->isDeafened;
-	plugin()->discord.sendCommand(+QDiscord::CommandType::setVoiceSettings, {{"deaf", plugin()->isDeafened}});
-	emit plugin()->buttonsUpdateRequested();
+	plugin()->setDeafened(!plugin()->isDeafened);
 }
 
 void Action_Deafen::onReleased() {
