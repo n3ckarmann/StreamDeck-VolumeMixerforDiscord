@@ -2,9 +2,20 @@
 
 ### Download
 
-`com.n3ckarmann.volumemixer.streamDeckPlugin` below works on **Windows 10/11 and macOS 12+** (Apple Silicon and Intel). Double-click it to install. Requires **Stream Deck 7.6** or newer.
+`com.n3ckarmann.volumemixer.streamDeckPlugin` below works on **Windows 10/11 and macOS 14.4+** (Apple Silicon and Intel). Double-click it to install. Requires **Stream Deck 7.6** or newer, works with **Stream Deck 8**.
 
 Coming from the old plugin? Install this one while the old one is still installed: your Client ID, secret and Discord login are taken over. Then remove the old plugin.
+
+### Fixed in 2.1.3
+
+- Microphone and Deafen keys now always show the real state. Before, they could get out of sync (for example after undeafening, or when you muted in Discord itself) and then needed two presses ([#11](https://github.com/n3ckarmann/StreamDeck-VolumeMixerforDiscord/issues/11))
+- Turning the microphone on while deafened now also undeafens, like in Discord
+
+### Changed in 2.1.3
+
+- Qt 6.12 LTS (was 6.8, which no longer gets free security updates)
+- **macOS 14.4 (Sonoma) or newer is required now** (Qt 6.12 does not support older macOS). On macOS 12 or 13, keep using 2.1.2.
+- Build pipeline hardened: GitHub Actions pinned to fixed versions, read-only permissions by default
 
 ### Fixed in 2.1.2
 
@@ -36,7 +47,7 @@ _Setting up the Discord app is explained step by step in the [README](https://gi
 - Available in 11 languages: English, Deutsch, Español, Français, Italiano, Português, Polski, Nederlands, 日本語, 한국어, 简体中文
 
 **Under the hood**
-- Qt 6.8 LTS, no extra runtime or OpenSSL DLLs needed anymore
+- Qt 6.12 LTS, no extra runtime or OpenSSL DLLs needed anymore
 - Built automatically with GitHub Actions
 
 ### Note for macOS
@@ -50,6 +61,7 @@ xattr -dr com.apple.quarantine ~/Library/Application\ Support/com.elgato.StreamD
 
 ### Neu seit dem Original (Kurzfassung auf Deutsch)
 
+- 2.1.3: Mikrofon- und Deafen-Taste zeigen immer den echten Zustand, kein doppeltes Drücken mehr ([#11](https://github.com/n3ckarmann/StreamDeck-VolumeMixerforDiscord/issues/11)). Mikro an während Deafen hebt auch Deafen auf, wie in Discord. Qt 6.12 LTS. **macOS 14.4 (Sonoma) oder neuer nötig**, unter macOS 12/13 bei 2.1.2 bleiben. Läuft mit Stream Deck 8.
 - 2.1.2: Im Neo-Profil ist „Wer spricht“ jetzt direkt auf der Infobar (sie blieb vorher schwarz)
 - 2.1.1: Das Plugin lässt sich unter Windows wieder installieren (2.1.0 brach beim Entpacken ab)
 

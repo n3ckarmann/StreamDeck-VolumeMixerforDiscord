@@ -1,6 +1,6 @@
-# Builds the plugin and packages it as a .streamDeckPlugin file (Windows, Qt 6.8 + MinGW or MSVC)
+# Builds the plugin and packages it as a .streamDeckPlugin file (Windows, Qt 6.12 + MinGW or MSVC)
 #
-#   .\tools\build-windows.ps1 -QtDir C:\Qt\6.8.3\mingw_64 [-MinGWDir C:\Qt\Tools\mingw1310_64] [-CMakeDir C:\Qt\Tools\CMake_64]
+#   .\tools\build-windows.ps1 -QtDir C:\Qt\6.12.1\mingw_64 [-MinGWDir C:\Qt\Tools\mingw1510_64] [-CMakeDir C:\Qt\Tools\CMake_64]
 #
 # The result is written to release\com.n3ckarmann.volumemixer.streamDeckPlugin.
 
