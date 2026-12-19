@@ -15,7 +15,7 @@ Coming from the old plugin? Install this one while the old one is still installe
 
 - Qt 6.12 LTS (was 6.8, which no longer gets free security updates)
 - **macOS 14.4 (Sonoma) or newer is required now** (Qt 6.12 does not support older macOS). On macOS 12 or 13, keep using 2.1.2.
-- Build pipeline hardened: GitHub Actions pinned to fixed versions, read-only permissions by default
+- Build pipeline hardened: GitHub Actions updated to their newest versions and pinned, read-only permissions by default
 
 ### Fixed in 2.1.2
 
