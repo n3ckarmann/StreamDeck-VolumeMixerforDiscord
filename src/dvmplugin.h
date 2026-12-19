@@ -36,6 +36,15 @@ public:
 
 	void adjustVoiceChannelMemberVolume(VoiceChannelMember &vcm, float stepSize, int numSteps);
 
+	/// Mutes/unmutes the own microphone in Discord
+	void setMicrophoneMuted(bool muted);
+
+	/// Deafens/undeafens oneself in Discord
+	void setDeafened(bool deafened);
+
+	/// Asks Discord for the current mute/deafen state
+	void refreshVoiceSettings();
+
 public:
 	QDiscord discord;
 
@@ -57,6 +66,12 @@ signals:
 private:
 	void updateCurrentVoiceChannel(const QString &newVoiceChannel);
 
+	/// Sends SET_VOICE_SETTINGS and takes the resulting state from Discord's reply
+	void sendVoiceSettings(const QJsonObject &args);
+
+	/// Takes mute/deafen from a voice settings object sent by Discord
+	void applyVoiceSettings(const QJsonObject &data);
+
 private slots:
 	void onInitialized();
 	void onDiscordMessageReceived(const QDiscordMessage &msg);
@@ -71,5 +86,8 @@ private:
 private:
 	QTimer discordConnectTimeoutTimer_;
 	QTimer discordReconnectTimer_;
+
+	/// Counts SET_VOICE_SETTINGS commands, so a reply to an older press does not overwrite a newer one
+	int voiceSettingsRequest_ = 0;
 
 };

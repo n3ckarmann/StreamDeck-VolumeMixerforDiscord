@@ -1,9 +1,9 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.25)
 
-# Builds with Qt 6.8 LTS: on Windows with MSVC 2022 or MinGW 13 (x64), on macOS with Xcode clang (universal binary)
+# Builds with Qt 6.12 LTS: on Windows with MSVC 2022 or the MinGW that comes with Qt (x64), on macOS with Xcode 16 clang (universal binary)
 
 if (APPLE)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4" CACHE STRING "Minimum macOS version")
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build a universal binary")
 endif ()
 

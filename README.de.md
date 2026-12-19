@@ -18,7 +18,7 @@
 - 🔇 **Jede Person stummschalten** mit einem Tastendruck
 - 🟢 **Sehen, wer spricht** – die Taste leuchtet, solange jemand redet
 - 🎙️ **Eigenes Mikrofon und Ton aus** auf einer Taste
-- 🧩 **Für alle Decks** – Standard, Mini, XL, Mobile, Neo, Stream Deck + und Stream Deck + XL, unter Windows und macOS
+- 🧩 **Für alle Decks** – Standard, Mini, XL, Mobile, Neo, Stream Deck + und Stream Deck + XL, unter Windows 10/11 und macOS 14.4+ (Stream Deck 7.6 oder neuer, auch 8.0)
 - ℹ️ **Neo-Infobar** zeigt, wer gerade spricht
 - 🌍 **Verfügbar auf** Englisch, Deutsch, Spanisch, Französisch, Italienisch, Portugiesisch, Polnisch, Niederländisch, Japanisch, Koreanisch und Chinesisch
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds the plugin and packages it as a .streamDeckPlugin file (macOS, Qt 6.8, universal binary)
+# Builds the plugin and packages it as a .streamDeckPlugin file (macOS, Qt 6.12, universal binary)
 #
-#   ./tools/build-macos.sh /path/to/Qt/6.8.3/macos
+#   ./tools/build-macos.sh /path/to/Qt/6.12.1/macos
 #
 # The result is written to release/com.n3ckarmann.volumemixer.streamDeckPlugin.
 # Set CODESIGN_IDENTITY to a "Developer ID Application" identity to sign properly; by default the bundle is ad-hoc signed.

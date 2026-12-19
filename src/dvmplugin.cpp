@@ -73,14 +73,12 @@ void DVMPlugin::connectToDiscord() {
 			{"evt", "VOICE_CHANNEL_SELECT"},
 		});
 
-		{
-			auto r = discord.sendCommand(+QDiscord::CommandType::getVoiceSettings);
-			connect(r, &QDiscordReply::success, this, [this](const QDiscordMessage &msg) {
-				isMicrophoneMuted = msg.data["mute"].toBool();
-				isDeafened = msg.data["deaf"].toBool();
-				emit buttonsUpdateRequested();
-			});
-		}
+		// Mute/deafen changed in Discord itself, by a hotkey, or by Discord restoring the microphone after undeafen
+		discord.sendCommand(+QDiscord::CommandType::subscribe, {}, QJsonObject{
+			{"evt", "VOICE_SETTINGS_UPDATE"},
+		});
+
+		refreshVoiceSettings();
 
 		updateChannelMembersData();
 		discordReconnectTimer_.stop();
@@ -176,6 +174,60 @@ void DVMPlugin::adjustVoiceChannelMemberVolume(VoiceChannelMember &vcm, float st
 	}
 }
 
+void DVMPlugin::setMicrophoneMuted(bool muted) {
+	QJsonObject args{{"mute", muted}};
+
+	// Like in Discord: turning the microphone on while deafened also undeafens
+	if(!muted && isDeafened) {
+		args["deaf"] = false;
+		isDeafened = false;
+	}
+
+	isMicrophoneMuted = muted;
+	sendVoiceSettings(args);
+}
+
+void DVMPlugin::setDeafened(bool deafened) {
+	// Deafening always mutes. When undeafening, Discord restores the previous microphone state and tells us in its reply.
+	isDeafened = deafened;
+	isMicrophoneMuted |= deafened;
+	sendVoiceSettings({{"deaf", deafened}});
+}
+
+void DVMPlugin::refreshVoiceSettings() {
+	QDiscordReply *r = discord.sendCommand(+QDiscord::CommandType::getVoiceSettings);
+	connect(r, &QDiscordReply::success, this, [this](const QDiscordMessage &msg) {
+		applyVoiceSettings(msg.data);
+	});
+}
+
+void DVMPlugin::sendVoiceSettings(const QJsonObject &args) {
+	const int request = ++voiceSettingsRequest_;
+
+	// Show the expected state right away, the reply then brings the real one
+	emit buttonsUpdateRequested();
+
+	QDiscordReply *r = discord.sendCommand(+QDiscord::CommandType::setVoiceSettings, args);
+	connect(r, &QDiscordReply::success, this, [this, request](const QDiscordMessage &msg) {
+		if(request == voiceSettingsRequest_)
+			applyVoiceSettings(msg.data);
+	});
+	connect(r, &QDiscordReply::error, this, [this, request] {
+		if(request == voiceSettingsRequest_)
+			refreshVoiceSettings();
+	});
+}
+
+void DVMPlugin::applyVoiceSettings(const QJsonObject &data) {
+	if(const auto v = data["mute"]; v.isBool())
+		isMicrophoneMuted = v.toBool();
+
+	if(const auto v = data["deaf"]; v.isBool())
+		isDeafened = v.toBool();
+
+	emit buttonsUpdateRequested();
+}
+
 void DVMPlugin::updateCurrentVoiceChannel(const QString &newVoiceChannel) {
 	// If the channel changed, update event subscribtions
 	if(newVoiceChannel == currentVoiceChannelID)
@@ -257,9 +309,7 @@ void DVMPlugin::onDiscordMessageReceived(const QDiscordMessage &msg) {
 			break;
 
 		case ET::voiceSettingsUpdate:
-			isMicrophoneMuted = msg.data["mute"].toBool();
-			isDeafened = msg.data["deaf"].toBool();
-			emit buttonsUpdateRequested();
+			applyVoiceSettings(msg.data);
 			break;
 
 		default:
