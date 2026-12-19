@@ -1,0 +1,14 @@
+# Dependabot: hält die GitHub-Aktionen der Workflows aktuell und meldet unsichere Versionen.
+# Qt bzw. obs-deps (buildspec.json / install-qt-action "version") deckt Dependabot nicht ab:
+# die prüfen wir bei jedem Release von Hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"
